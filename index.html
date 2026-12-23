@@ -61,7 +61,7 @@ label{display:block;font-weight:800;margin:13px 0 6px}input,select,textarea{widt
 <section id="products"><div class="wrap">
 <h2>اختار من المنتجات</h2><p class="sub">الأسعار دي سعر المنتج. مصاريف الشحن بتتأكد معاك قبل تأكيد الطلب حسب المحافظة والعنوان.</p>
 <div class="filters">
-<button class="filter active" data-f="all">الكل</button><button class="filter" data-f="home">البيت</button><button class="filter" data-f="kitchen">المطبخ</button><button class="filter" data-f="car">العربية</button><button class="filter" data-f="care">العناية</button>
+<button class="filter active" data-f="all">الكل</button><button class="filter" data-f="women">البنات</button><button class="filter" data-f="kids">الأطفال</button><button class="filter" data-f="housewives">ربات المنزل</button><button class="filter" data-f="care">العناية الشخصية</button><button class="filter" data-f="home">البيت</button><button class="filter" data-f="kitchen">المطبخ</button><button class="filter" data-f="car">العربية</button>
 </div>
 <div class="grid" id="grid"></div>
 </div></section>
@@ -102,8 +102,23 @@ const products=[
 {id:1,cat:'home',catName:'البيت',icon:'🔥',cls:'v1',name:'دفاية محمولة ووناسة 1500 وات',desc:'تدفئة سريعة وإضاءة ليلية في جهاز واحد، مناسبة لأوضة النوم والمكتب في الشتا.',price:779},
 {id:2,cat:'kitchen',catName:'المطبخ',icon:'🥒',cls:'v2',name:'القطاعة السريعة الترند',desc:'تقطيع خضار وفاكهة بسرعة وبشكل متساوي، وتوفر وقتك ومجهودك في المطبخ.',price:479},
 {id:3,cat:'car',catName:'العربية',icon:'🚗',cls:'v3',name:'عرض مزيل خدوش السيارات + فواحة H₂O',desc:'مزيل لخدوش العربية الخفيفة مع فواحة سيارة، عشان عربيتك تبقى أنضف وريحتها أحلى.',price:479},
-{id:4,cat:'home',catName:'البيت',icon:'🗄️',cls:'v4',name:'دولاب تخزين وجزامة مع 3 أدراج',desc:'تنظيم هدوم وجزم وحاجات البيت في مكان واحد، ومناسب للشقق والمساحات الصغيرة.',price:679},
-{id:5,cat:'care',catName:'العناية',icon:'💇‍♀️',cls:'v5',name:'فرشاة فرد ومساج الشعر بالبخار',desc:'فرد وتصفيف للشعر مع مساج وبخار، لنتيجة ناعمة ومرتبة في البيت.',price:479}
+{id:4,cat:'housewives',catName:'ربات المنزل',icon:'🗄️',cls:'v4',name:'دولاب تخزين وجزامة مع 3 أدراج',desc:'تنظيم هدوم وجزم وحاجات البيت في مكان واحد، ومناسب للشقق والمساحات الصغيرة.',price:679},
+{id:5,cat:'women',catName:'البنات',icon:'💇‍♀️',cls:'v5',name:'فرشاة فرد ومساج الشعر بالبخار',desc:'فرد وتصفيف للشعر مع مساج وبخار، لنتيجة ناعمة ومرتبة في البيت.',price:479},
+{id:6,cat:'care',catName:'العناية الشخصية',icon:'💆‍♀️',cls:'v5',name:'مخدة مساج هوائية للرقبة',desc:'مساج مريح للرقبة والكتف بعد يوم طويل، خفيفة وسهلة الاستخدام في البيت.',price:529},
+{id:7,cat:'care',catName:'العناية الشخصية',icon:'⚡',cls:'v3',name:'مدلك عضلات سداسي Type-C',desc:'تدليك عميق للعضلات بعد الشغل أو التمرين، ببطارية قابلة للشحن Type-C.',price:879},
+{id:8,cat:'kids',catName:'الأطفال',icon:'📷',cls:'v3',name:'كاميرا مراقبة أطفال HD',desc:'تابعي طفلك واطمني عليه بصورة واضحة HD من موبايلك.',price:679},
+{id:9,cat:'women',catName:'البنات',icon:'✨',cls:'v5',name:'فرشاة فرد شعر 5 في 1',desc:'تصفيف وفرد وتجفيف في جهاز واحد، لشعر مرتب بسرعة في البيت.',price:599},
+{id:10,cat:'women',catName:'البنات',icon:'🌸',cls:'v5',name:'جهاز إزالة شعر منزلي 3 في 1',desc:'عناية منزلية عملية بثلاث وظائف، لاستخدام سهل ومريح في البيت.',price:579},
+{id:11,cat:'kitchen',catName:'المطبخ',icon:'🔪',cls:'v2',name:'قطاعة سليزر محمولة',desc:'تقطيع شرائح خضار وفاكهة بسرعة وبسمك متساوي، عملية لكل مطبخ.',price:849},
+{id:12,cat:'housewives',catName:'ربات المنزل',icon:'🍎',cls:'v2',name:'غسالة فواكه وخضروات',desc:'غسيل عملي للفواكه والخضروات قبل الأكل والطبخ، بسهولة وسرعة.',price:629},
+{id:13,cat:'women',catName:'البنات',icon:'💖',cls:'v5',name:'جهاز مساج وجه إلكتروني',desc:'مساج لطيف للوجه لروتين عناية يومي مريح في البيت.',price:879},
+{id:14,cat:'women',catName:'البنات',icon:'🛏️',cls:'v5',name:'غطاء وسادة ساتان',desc:'نعومة ساتان مريحة للشعر والبشرة أثناء النوم.',price:259},
+{id:15,cat:'women',catName:'البنات',icon:'✂️',cls:'v5',name:'Flawless إزالة شعر + تحديد',desc:'جهاز عملي لإزالة الشعر وتحديد الحواجب بدقة وسهولة.',price:449},
+{id:16,cat:'kids',catName:'الأطفال',icon:'👶',cls:'v4',name:'سرير أطفال قابل للطي',desc:'سرير عملي قابل للطي لراحة طفلك في البيت أو السفر.',price:829},
+{id:17,cat:'kids',catName:'الأطفال',icon:'🧩',cls:'v4',name:'مكعبات تروس تعليمية',desc:'لعبة تعليمية ممتعة تنمي ذكاء ومهارات طفلك بالتركيب واللعب.',price:449},
+{id:18,cat:'car',catName:'العربية',icon:'🚙',cls:'v3',name:'منظم سيارة + مخدة مساج',desc:'تنظيم حاجات العربية مع مخدة مساج لراحة أكتر في السواقة.',price:829},
+{id:19,cat:'care',catName:'العناية الشخصية',icon:'🦷',cls:'v3',name:'خيط أسنان مائي',desc:'تنظيف عميق بين الأسنان بالماء، لروتين عناية يومي أسهل.',price:679},
+{id:20,cat:'women',catName:'البنات',icon:'🧣',cls:'v5',name:'بطانية قابلة للارتداء وردي',desc:'دفا وراحة في الشتا وانتِ بتتحركي في البيت، بلون وردي جميل.',price:549}
 ];
 const govs=['القاهرة','الجيزة','الإسكندرية','الدقهلية','البحر الأحمر','البحيرة','الفيوم','الغربية','الإسماعيلية','المنوفية','المنيا','القليوبية','الوادي الجديد','السويس','الشرقية','دمياط','بورسعيد','جنوب سيناء','كفر الشيخ','مطروح','الأقصر','قنا','شمال سيناء','سوهاج','بني سويف','أسوان','أسيوط'];
 document.getElementById('gov').innerHTML+=govs.map(g=>`<option>${g}</option>`).join('');
