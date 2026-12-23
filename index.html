@@ -45,6 +45,12 @@ label{display:block;font-weight:800;margin:13px 0 6px}input,select,textarea{widt
 .submit{width:100%;margin-top:18px;border:0;background:#16a34a;color:#fff;border-radius:15px;padding:15px;font:inherit;font-size:18px;font-weight:900;cursor:pointer}
 .note{color:#64748b;line-height:1.7;font-size:14px}.close{float:left;border:0;background:#f1f5f9;width:38px;height:38px;border-radius:50%;font-size:20px;cursor:pointer}
 .toast{position:fixed;top:82px;right:50%;transform:translateX(50%);background:#12332e;color:#fff;padding:12px 20px;border-radius:999px;font-weight:800;z-index:50;display:none}
+.wa-float{position:fixed;bottom:96px;left:16px;z-index:40;display:flex;align-items:center;gap:9px;background:#25d366;color:#fff;font-weight:900;padding:10px 16px 10px 12px;border-radius:999px;box-shadow:0 12px 28px rgba(18,140,80,.4);direction:ltr}
+.wa-float:hover{background:#1eb85a}.wa-float svg{flex:none;display:block}
+@media(max-width:600px){.wa-float{bottom:92px;left:12px;padding:9px 13px 9px 10px;font-size:14px}}
+.tg-float{position:fixed;bottom:158px;left:16px;z-index:40;display:flex;align-items:center;gap:9px;background:#229ed9;color:#fff;font-weight:900;padding:10px 16px 10px 12px;border-radius:999px;box-shadow:0 12px 28px rgba(34,158,217,.4);direction:ltr}
+.tg-float:hover{background:#1b8ac0}.tg-float svg{flex:none;display:block}
+@media(max-width:600px){.tg-float{bottom:152px;left:12px;padding:9px 13px 9px 10px;font-size:14px}}
 @media(max-width:600px){.hero{padding-top:36px}.visual{height:165px}.cartbar{font-size:14px}}
 </style>
 </head>
@@ -80,6 +86,8 @@ label{display:block;font-weight:800;margin:13px 0 6px}input,select,textarea{widt
 </main>
 <footer><div class="wrap"><b>بيتك أسهل</b><br>منتجات عملية لبيتك وعربيتك — الدفع عند الاستلام في مصر.<br>للطلب أو الاستفسار واتساب: <a href="https://wa.me/201008781263" target="_blank" rel="noopener">01008781263</a></div></footer>
 
+<a class="tg-float" href="https://t.me/+201008781263" target="_blank" rel="noopener" aria-label="كلمنا على تليجرام"><svg viewBox="0 0 24 24" width="28" height="28" fill="#fff" aria-hidden="true"><path d="M21.9 4.6c.2-1-.7-1.8-1.7-1.4L2.7 9.9c-1 .4-1 1.9.1 2.2l4.4 1.4 1.7 5.3c.3.8 1.3 1.1 2 .5l2.4-2.3 4.5 3.3c.8.6 2 .2 2.2-.8l1.9-14.9zM8.4 12.7l9.7-6.1c.2-.1.4.2.2.3l-8.2 7.4-.3 3.2-1.4-4.8z"/></svg><span>كلمنا تليجرام</span></a>
+<a class="wa-float" href="https://wa.me/201008781263?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A8%D9%8A%D8%AA%D9%83%20%D8%A3%D8%B3%D9%87%D9%84%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%AA%D8%AC" target="_blank" rel="noopener" aria-label="كلمنا على واتساب"><svg viewBox="0 0 32 32" width="30" height="30" fill="#fff" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.4.7 2.9 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.8c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.2.8.9-3.1-.2-.3c-.9-1.4-1.4-3-1.4-4.7C7.5 11.4 11.3 7.6 16 7.6s8.5 3.8 8.5 8.5-3.8 8.5-8.5 8.5zm4.7-6.4c-.3-.1-1.5-.8-1.8-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-2.2-1.1-3.6-2.4-4.6-4.2-.1-.2 0-.4.1-.5l.5-.6c.1-.2.2-.3.3-.5v-.5c-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9 1.1 2.2 2.9 4.1 5.2 5.3 1.7.9 2.4 1 3.2.8.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg><span>كلمنا واتساب</span></a>
 <div class="cartbar" id="cartbar"><span id="cartinfo"></span><button onclick="openCheckout()">إتمام الطلب</button></div>
 <div class="toast" id="toast">اتضاف للسلة ✅</div>
 
@@ -118,7 +126,17 @@ const products=[
 {id:17,cat:'kids',catName:'الأطفال',icon:'🧩',cls:'v4',name:'مكعبات تروس تعليمية',desc:'لعبة تعليمية ممتعة تنمي ذكاء ومهارات طفلك بالتركيب واللعب.',price:449},
 {id:18,cat:'car',catName:'العربية',icon:'🚙',cls:'v3',name:'منظم سيارة + مخدة مساج',desc:'تنظيم حاجات العربية مع مخدة مساج لراحة أكتر في السواقة.',price:829},
 {id:19,cat:'care',catName:'العناية الشخصية',icon:'🦷',cls:'v3',name:'خيط أسنان مائي',desc:'تنظيف عميق بين الأسنان بالماء، لروتين عناية يومي أسهل.',price:679},
-{id:20,cat:'women',catName:'البنات',icon:'🧣',cls:'v5',name:'بطانية قابلة للارتداء وردي',desc:'دفا وراحة في الشتا وانتِ بتتحركي في البيت، بلون وردي جميل.',price:549}
+{id:20,cat:'women',catName:'البنات',icon:'🧣',cls:'v5',name:'بطانية قابلة للارتداء وردي',desc:'دفا وراحة في الشتا وانتِ بتتحركي في البيت، بلون وردي جميل.',price:549},
+{id:21,cat:'women',catName:'البنات',icon:'💇‍♀️',cls:'v5',name:'مكواة شعر سيراميك سريعة',desc:'فرد شعر عملي في البيت بدرجات حرارة قابلة للتعديل حسب نوع شعرك.',price:499},
+{id:22,cat:'care',catName:'العناية الشخصية',icon:'🧴',cls:'v5',name:'فرشاة تنظيف وجه سيليكون',desc:'تنظيف لطيف للوجه ضمن روتينك اليومي، سهلة الغسيل وإعادة الشحن.',price:349},
+{id:23,cat:'kids',catName:'الأطفال',icon:'🧲',cls:'v4',name:'لعبة تركيب مغناطيسية للأطفال',desc:'مكعبات تركيب مغناطيسية ممتعة تنمي خيال ومهارات طفلك.',price:399},
+{id:24,cat:'kids',catName:'الأطفال',icon:'🎒',cls:'v4',name:'شنطة حضانة أطفال عملية',desc:'شنطة خفيفة بألوان محببة للأطفال، مناسبة للحضانة والمشاوير.',price:299},
+{id:25,cat:'housewives',catName:'ربات المنزل',icon:'🧹',cls:'v2',name:'ممسحة بخار كهربائية',desc:'تنظيف أرضيات بالبخار بسرعة ومن غير مجهود كبير.',price:899},
+{id:26,cat:'housewives',catName:'ربات المنزل',icon:'🗂️',cls:'v4',name:'منظم أدراج مطبخ قابل للتعديل',desc:'رتّبي أدوات المطبخ والمعالق في الدرج بشكل عملي ومرتب.',price:249},
+{id:27,cat:'kitchen',catName:'المطبخ',icon:'🥤',cls:'v2',name:'خلاط محمول USB',desc:'عصائر وسموذي بسرعة في البيت أو الشغل، ببطارية قابلة للشحن.',price:399},
+{id:28,cat:'kitchen',catName:'المطبخ',icon:'🍱',cls:'v2',name:'طقم علب تخزين طعام 12 قطعة',desc:'حفظ وتنظيم الأكل في التلاجة بشكل مرتب ويوفر مساحة.',price:449},
+{id:29,cat:'women',catName:'البنات',icon:'🌬️',cls:'v5',name:'مجفف شعر سريع',desc:'تجفيف وتصفيف شعر أسرع في البيت قبل الخروج.',price:549},
+{id:30,cat:'care',catName:'العناية الشخصية',icon:'🦶',cls:'v3',name:'مدلك قدم كهربائي',desc:'تدليك مريح للقدم بعد يوم طويل من الوقفة والمشاوير.',price:649}
 ];
 const govs=['القاهرة','الجيزة','الإسكندرية','الدقهلية','البحر الأحمر','البحيرة','الفيوم','الغربية','الإسماعيلية','المنوفية','المنيا','القليوبية','الوادي الجديد','السويس','الشرقية','دمياط','بورسعيد','جنوب سيناء','كفر الشيخ','مطروح','الأقصر','قنا','شمال سيناء','سوهاج','بني سويف','أسوان','أسيوط'];
 document.getElementById('gov').innerHTML+=govs.map(g=>`<option>${g}</option>`).join('');
