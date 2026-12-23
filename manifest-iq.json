@@ -4,7 +4,7 @@
   "description": "بيتك أسهل العراق: منتجات عملية للبنات والأطفال وربات المنزل، والدفع عند الاستلام.",
   "id": "./iq.html",
   "start_url": "./iq.html",
-  "scope": "./iq.html",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "dir": "rtl",
