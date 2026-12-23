@@ -4,7 +4,7 @@
   "description": "بيتك أسهل مصر: منتجات عملية لبيتك وعربيتك، والدفع عند الاستلام.",
   "id": "./index.html",
   "start_url": "./index.html",
-  "scope": "./",
+  "scope": "./index.html",
   "display": "standalone",
   "orientation": "portrait",
   "dir": "rtl",

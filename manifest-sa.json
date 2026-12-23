@@ -4,7 +4,7 @@
   "description": "بيتك أسهل السعودية: منتجات عملية للبنات والأطفال وربات المنزل، والدفع عند الاستلام.",
   "id": "./sa.html",
   "start_url": "./sa.html",
-  "scope": "./",
+  "scope": "./sa.html",
   "display": "standalone",
   "orientation": "portrait",
   "dir": "rtl",
