@@ -8,6 +8,14 @@
 <meta property="og:title" content="بيتك أسهل">
 <meta property="og:description" content="منتجات عملية لبيتك في السعودية — اختاري واطلبي، والدفع عند الاستلام.">
 <meta property="og:type" content="website">
+<link rel="manifest" href="manifest-sa.json">
+<meta name="theme-color" content="#0d6e5f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="أسـهل سعودية">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-sa-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-sa.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -162,6 +170,18 @@ document.getElementById('form').onsubmit=e=>{e.preventDefault();const{n,s}=total
  `الاسم: ${name.value.trim()}`,`الموبايل: ${phone.value.trim()}`,`المدينة: ${gov.value}`,`العنوان: ${address.value.trim()}`,
  notes.value.trim()?`ملاحظات: ${notes.value.trim()}`:''].filter(Boolean).join('\n');
  window.open('https://wa.me/201008781263?text='+encodeURIComponent(msg),'_blank')};
+</script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+var deferredInstall=null;
+var installBtn=document.createElement('button');
+installBtn.type='button';installBtn.textContent='\u2B07 \u062B\u0628\u0651\u062A \u0627\u0644\u062A\u0637\u0628\u064A\u0642';
+installBtn.setAttribute('aria-label','Install Baytak Ashal app');
+installBtn.style.cssText='position:fixed;bottom:84px;right:16px;z-index:45;display:none;background:#0d6e5f;color:#fff;border:0;border-radius:999px;padding:13px 20px;font:inherit;font-weight:900;font-size:16px;box-shadow:0 12px 28px rgba(13,110,95,.4);cursor:pointer';
+document.body.appendChild(installBtn);
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredInstall=e;try{if(!sessionStorage.getItem('baytak-install-dismissed'))installBtn.style.display='block'}catch(err){installBtn.style.display='block'}});
+installBtn.addEventListener('click',function(){if(!deferredInstall)return;installBtn.style.display='none';deferredInstall.prompt();deferredInstall.userChoice.then(function(choice){if(choice.outcome!=='accepted'){try{sessionStorage.setItem('baytak-install-dismissed','1')}catch(err){}}deferredInstall=null})});
+window.addEventListener('appinstalled',function(){installBtn.style.display='none';deferredInstall=null});
 </script>
 </body>
 </html>
