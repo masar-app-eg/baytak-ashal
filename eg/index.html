@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بيتك أسهل | منتجات عملية والدفع عند الاستلام</title>
+<meta name="description" content="بيتك أسهل: منتجات عملية لبيتك وعربيتك في مصر. اختار المنتج واطلب، والدفع عند الاستلام.">
+<meta property="og:title" content="بيتك أسهل">
+<meta property="og:description" content="منتجات عملية لبيتك وعربيتك — اختار واطلب، والدفع عند الاستلام.">
+<meta property="og:type" content="website">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d6e5f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="أسـهل مصر">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-eg-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-eg.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Cairo,system-ui,sans-serif;background:#fff8ef;color:#1d2430}
+a{text-decoration:none;color:inherit}.wrap{max-width:1120px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,248,239,.94);backdrop-filter:blur(10px);border-bottom:1px solid #f0dfc9}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:13px 0}.logo{font-size:28px;font-weight:900;color:#0d6e5f}.logo span{color:#f59e0b}
+.pill{background:#0d6e5f;color:#fff;padding:9px 16px;border-radius:999px;font-weight:800}
+.hero{padding:54px 0 34px;background:radial-gradient(circle at 15% 10%,#ffe2ad,transparent 34%),linear-gradient(135deg,#fff8ef,#e7f6f1)}
+.hero h1{font-size:clamp(36px,7vw,64px);line-height:1.15;margin:0 0 14px;font-weight:900}.hero h1 em{color:#0d6e5f;font-style:normal}
+.hero p{font-size:20px;line-height:1.8;color:#526071;max-width:720px}.badges{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.badge{background:#fff;border:1px solid #ead9bf;border-radius:999px;padding:9px 14px;font-weight:800}
+.cta{display:inline-block;background:#f59e0b;color:#221600;padding:15px 26px;border-radius:16px;font-weight:900;font-size:19px;box-shadow:0 10px 24px rgba(245,158,11,.28)}
+section{padding:42px 0}h2{font-size:34px;margin:0 0 8px;font-weight:900}.sub{color:#64748b;line-height:1.8;margin:0 0 24px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}.filter{border:1px solid #e5d3b8;background:#fff;border-radius:999px;padding:9px 16px;font:inherit;font-weight:800;cursor:pointer}
+.filter.active{background:#0d6e5f;color:#fff;border-color:#0d6e5f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:#fff;border:1px solid #f0dfc9;border-radius:24px;overflow:hidden;box-shadow:0 12px 30px rgba(80,55,10,.07);display:flex;flex-direction:column}
+.visual{height:190px;display:grid;place-items:center;font-size:82px}.v1{background:linear-gradient(135deg,#ffedd5,#fecaca)}.v2{background:linear-gradient(135deg,#dcfce7,#bbf7d0)}
+.v3{background:linear-gradient(135deg,#dbeafe,#bfdbfe)}.v4{background:linear-gradient(135deg,#fef3c7,#fde68a)}.v5{background:linear-gradient(135deg,#fce7f3,#fbcfe8)}
+.body{padding:18px;display:flex;flex-direction:column;gap:9px;flex:1}.cat{color:#0d6e5f;font-weight:900;font-size:14px}
+.card h3{margin:0;font-size:22px;line-height:1.45}.desc{color:#64748b;line-height:1.75;margin:0;flex:1}
+.price{font-size:30px;font-weight:900;color:#b45309}.price small{font-size:15px;color:#64748b}
+.cod{font-weight:800;color:#0d6e5f}.row{display:flex;gap:10px;align-items:center}
+.qty{display:flex;align-items:center;border:1px solid #e5d3b8;border-radius:13px;overflow:hidden}.qty button{width:38px;height:44px;border:0;background:#fff8ef;font-size:22px;cursor:pointer}.qty b{min-width:34px;text-align:center}
+.add{flex:1;border:0;border-radius:13px;background:#0d6e5f;color:#fff;font:inherit;font-weight:900;padding:12px;cursor:pointer}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.step{background:#fff;border-radius:20px;padding:20px;border:1px solid #f0dfc9}.step b{font-size:20px}
+.faq details{background:#fff;border:1px solid #f0dfc9;border-radius:16px;padding:16px 18px;margin:10px 0}.faq summary{font-weight:900;cursor:pointer}.faq p{color:#64748b;line-height:1.8}
+footer{background:#12332e;color:#d7f0e9;padding:34px 0 110px;line-height:1.9}
+.cartbar{position:fixed;bottom:14px;right:14px;left:14px;z-index:30;max-width:720px;margin:auto;background:#12332e;color:#fff;border-radius:20px;padding:13px 16px;display:none;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.cartbar.show{display:flex}.cartbar button{background:#f59e0b;border:0;border-radius:13px;padding:12px 20px;font:inherit;font-weight:900;cursor:pointer}
+dialog{border:0;border-radius:24px;padding:0;width:min(560px,94vw);max-height:92vh;overflow:auto}dialog::backdrop{background:rgba(0,0,0,.55)}
+.sheet{padding:24px}.sheet h3{margin:0 0 6px;font-size:27px}.items{background:#fff8ef;border-radius:16px;padding:14px;line-height:2;margin:14px 0}
+label{display:block;font-weight:800;margin:13px 0 6px}input,select,textarea{width:100%;padding:13px;border:1px solid #d9c7a8;border-radius:13px;font:inherit;background:#fff}
+.submit{width:100%;margin-top:18px;border:0;background:#16a34a;color:#fff;border-radius:15px;padding:15px;font:inherit;font-size:18px;font-weight:900;cursor:pointer}
+.note{color:#64748b;line-height:1.7;font-size:14px}.close{float:left;border:0;background:#f1f5f9;width:38px;height:38px;border-radius:50%;font-size:20px;cursor:pointer}
+.toast{position:fixed;top:82px;right:50%;transform:translateX(50%);background:#12332e;color:#fff;padding:12px 20px;border-radius:999px;font-weight:800;z-index:50;display:none}
+.wa-float{position:fixed;bottom:96px;left:16px;z-index:40;display:flex;align-items:center;gap:9px;background:#25d366;color:#fff;font-weight:900;padding:10px 16px 10px 12px;border-radius:999px;box-shadow:0 12px 28px rgba(18,140,80,.4);direction:ltr}
+.wa-float:hover{background:#1eb85a}.wa-float svg{flex:none;display:block}
+@media(max-width:600px){.wa-float{bottom:92px;left:12px;padding:9px 13px 9px 10px;font-size:14px}}
+.tg-float{position:fixed;bottom:158px;left:16px;z-index:40;display:flex;align-items:center;gap:9px;background:#229ed9;color:#fff;font-weight:900;padding:10px 16px 10px 12px;border-radius:999px;box-shadow:0 12px 28px rgba(34,158,217,.4);direction:ltr}
+.tg-float:hover{background:#1b8ac0}.tg-float svg{flex:none;display:block}
+@media(max-width:600px){.tg-float{bottom:152px;left:12px;padding:9px 13px 9px 10px;font-size:14px}}
+@media(max-width:600px){.hero{padding-top:36px}.visual{height:165px}.cartbar{font-size:14px}}
+.visual{padding:0;overflow:hidden;cursor:pointer;position:relative}.visual img{width:100%;height:100%;object-fit:cover;display:block}.watch{position:absolute;bottom:10px;inset-inline-start:10px;background:rgba(18,51,46,.92);color:#fff;border:0;border-radius:999px;padding:7px 13px;font:inherit;font-weight:900;cursor:pointer}.watch.soon{background:rgba(100,116,139,.9)}
+#productModal .media{width:100%;max-height:52vh;object-fit:cover;border-radius:18px;background:#000}#productModal video.media{aspect-ratio:9/12;object-fit:contain}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="logo" href="#">بيتك <span>أسهل</span></a><a class="pill" href="#products">اختار منتجك</a></div></header>
+<main>
+<div class="hero"><div class="wrap">
+<h1>منتجات عملية تخلي<br><em>بيتك أسهل</em> كل يوم</h1>
+<p>اختار المنتج اللي يناسبك من هنا، اكتب بياناتك، وهنأكد معاك الطلب ومصاريف الشحن قبل التنفيذ. الدفع عند الاستلام.</p>
+<div class="badges"><span class="badge">💵 الدفع عند الاستلام</span><span class="badge">🚚 توصيل داخل مصر</span><span class="badge">✅ تأكيد قبل تنفيذ الطلب</span></div>
+<a class="cta" href="#products">شوف المنتجات واختار</a>
+</div></div>
+
+<section id="products"><div class="wrap">
+<h2>اختار من المنتجات</h2><p class="sub">الأسعار دي سعر المنتج. مصاريف الشحن بتتأكد معاك قبل تأكيد الطلب حسب المحافظة والعنوان.</p>
+<div class="filters">
+<button class="filter active" data-f="all">الكل</button><button class="filter" data-f="women">البنات</button><button class="filter" data-f="kids">الأطفال</button><button class="filter" data-f="housewives">ربات المنزل</button><button class="filter" data-f="care">العناية الشخصية</button><button class="filter" data-f="home">البيت</button><button class="filter" data-f="kitchen">المطبخ</button><button class="filter" data-f="car">العربية</button>
+</div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section><div class="wrap"><h2>تطلب إزاي؟</h2><p class="sub">ثلاث خطوات بس.</p><div class="steps">
+<div class="step"><b>1) اختار المنتج</b><p>حدد الكمية واضغط «أضف للسلة».</p></div>
+<div class="step"><b>2) اكتب بياناتك</b><p>الاسم ورقم الموبايل والمحافظة والعنوان.</p></div>
+<div class="step"><b>3) أكد على واتساب</b><p>هنراجع الطلب والشحن معاك، والدفع عند الاستلام.</p></div>
+</div></div></section>
+
+<section class="faq"><div class="wrap"><h2>أسئلة سريعة</h2>
+<details><summary>الدفع إزاي؟</summary><p>الدفع عند الاستلام، ومفيش دفع أونلاين.</p></details>
+<details><summary>مصاريف الشحن كام؟</summary><p>بتتحدد حسب المحافظة والعنوان، وهنأكدها معاك قبل تنفيذ الطلب.</p></details>
+<details><summary>أقدر أطلب أكتر من منتج؟</summary><p>أيوه، ضيف المنتجات للسلة واكتب بياناتك مرة واحدة.</p></details>
+</div></section>
+</main>
+<footer><div class="wrap"><b>بيتك أسهل</b><br>منتجات عملية لبيتك وعربيتك — الدفع عند الاستلام في مصر.<br>للطلب أو الاستفسار واتساب: <a href="https://wa.me/201008781263" target="_blank" rel="noopener">01008781263</a></div></footer>
+
+<a class="tg-float" href="https://t.me/+201008781263" target="_blank" rel="noopener" aria-label="كلمنا على تليجرام"><svg viewBox="0 0 24 24" width="28" height="28" fill="#fff" aria-hidden="true"><path d="M21.9 4.6c.2-1-.7-1.8-1.7-1.4L2.7 9.9c-1 .4-1 1.9.1 2.2l4.4 1.4 1.7 5.3c.3.8 1.3 1.1 2 .5l2.4-2.3 4.5 3.3c.8.6 2 .2 2.2-.8l1.9-14.9zM8.4 12.7l9.7-6.1c.2-.1.4.2.2.3l-8.2 7.4-.3 3.2-1.4-4.8z"/></svg><span>كلمنا تليجرام</span></a>
+<a class="wa-float" href="https://wa.me/201008781263?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A8%D9%8A%D8%AA%D9%83%20%D8%A3%D8%B3%D9%87%D9%84%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%AA%D8%AC" target="_blank" rel="noopener" aria-label="كلمنا على واتساب"><svg viewBox="0 0 32 32" width="30" height="30" fill="#fff" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.4.7 2.9 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.8c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.2.8.9-3.1-.2-.3c-.9-1.4-1.4-3-1.4-4.7C7.5 11.4 11.3 7.6 16 7.6s8.5 3.8 8.5 8.5-3.8 8.5-8.5 8.5zm4.7-6.4c-.3-.1-1.5-.8-1.8-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-2.2-1.1-3.6-2.4-4.6-4.2-.1-.2 0-.4.1-.5l.5-.6c.1-.2.2-.3.3-.5v-.5c-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9 1.1 2.2 2.9 4.1 5.2 5.3 1.7.9 2.4 1 3.2.8.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg><span>كلمنا واتساب</span></a>
+<div class="cartbar" id="cartbar"><span id="cartinfo"></span><button onclick="openCheckout()">إتمام الطلب</button></div>
+<div class="toast" id="toast">اتضاف للسلة ✅</div>
+
+<dialog id="productModal"><div class="sheet"><button class="close" onclick="closeProduct()">×</button><div id="pmMedia"></div><h3 id="pmName"></h3><p class="desc" id="pmDesc"></p><div class="price" id="pmPrice"></div><div class="cod">الدفع عند الاستلام</div><p class="note" id="pmNote"></p><button class="submit" id="pmAdd">أضف للسلة</button></div></dialog>
+<dialog id="checkout"><div class="sheet">
+<button class="close" onclick="document.getElementById('checkout').close()">×</button>
+<h3>بيانات الطلب</h3><p class="note">راجع طلبك واكتب بياناتك، وهنكمل التأكيد على واتساب.</p>
+<div class="items" id="items"></div>
+<form id="form">
+<label>الاسم بالكامل</label><input id="name" required autocomplete="name" placeholder="اكتب اسمك">
+<label>رقم الموبايل</label><input id="phone" required inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" pattern="01[0-9]{9}" title="اكتب رقم موبايل مصري صحيح من 11 رقم">
+<label>المحافظة</label><select id="gov" required><option value="">اختار المحافظة</option></select>
+<label>العنوان بالتفصيل</label><textarea id="address" required rows="3" placeholder="المدينة / الحي / الشارع / علامة مميزة"></textarea>
+<label>ملاحظات (اختياري)</label><input id="notes" placeholder="أي ملاحظة عن الطلب">
+<button class="submit" type="submit">تأكيد الطلب على واتساب</button>
+<p class="note">بالضغط على تأكيد هيتفتح واتساب برسالة جاهزة فيها طلبك. مصاريف الشحن هتتأكد معاك قبل تنفيذ الطلب، والدفع عند الاستلام.</p>
+</form></div></dialog>
+
+<script>
+const products=[
+{id:1,cat:'home',catName:'البيت',icon:'🔥',cls:'v1',name:'دفاية محمولة ووناسة 1500 وات',desc:'تدفئة سريعة وإضاءة ليلية في جهاز واحد، مناسبة لأوضة النوم والمكتب في الشتا.',price:779},
+{id:2,cat:'kitchen',catName:'المطبخ',icon:'🥒',cls:'v2',name:'القطاعة السريعة الترند',desc:'تقطيع خضار وفاكهة بسرعة وبشكل متساوي، وتوفر وقتك ومجهودك في المطبخ.',price:479},
+{id:3,cat:'car',catName:'العربية',icon:'🚗',cls:'v3',name:'عرض مزيل خدوش السيارات + فواحة H₂O',desc:'مزيل لخدوش العربية الخفيفة مع فواحة سيارة، عشان عربيتك تبقى أنضف وريحتها أحلى.',price:479},
+{id:4,cat:'housewives',catName:'ربات المنزل',icon:'🗄️',cls:'v4',name:'دولاب تخزين وجزامة مع 3 أدراج',desc:'تنظيم هدوم وجزم وحاجات البيت في مكان واحد، ومناسب للشقق والمساحات الصغيرة.',price:679},
+{id:5,cat:'women',catName:'البنات',icon:'💇‍♀️',cls:'v5',name:'فرشاة فرد ومساج الشعر بالبخار',desc:'فرد وتصفيف للشعر مع مساج وبخار، لنتيجة ناعمة ومرتبة في البيت.',price:479},
+{id:6,cat:'care',catName:'العناية الشخصية',icon:'💆‍♀️',cls:'v5',name:'مخدة مساج هوائية للرقبة',desc:'مساج مريح للرقبة والكتف بعد يوم طويل، خفيفة وسهلة الاستخدام في البيت.',price:529},
+{id:7,cat:'care',catName:'العناية الشخصية',icon:'⚡',cls:'v3',name:'مدلك عضلات سداسي Type-C',desc:'تدليك عميق للعضلات بعد الشغل أو التمرين، ببطارية قابلة للشحن Type-C.',price:879},
+{id:8,cat:'kids',catName:'الأطفال',icon:'📷',cls:'v3',name:'كاميرا مراقبة أطفال HD',desc:'تابعي طفلك واطمني عليه بصورة واضحة HD من موبايلك.',price:679},
+{id:9,cat:'women',catName:'البنات',icon:'✨',cls:'v5',name:'فرشاة فرد شعر 5 في 1',desc:'تصفيف وفرد وتجفيف في جهاز واحد، لشعر مرتب بسرعة في البيت.',price:599},
+{id:10,cat:'women',catName:'البنات',icon:'🌸',cls:'v5',name:'جهاز إزالة شعر منزلي 3 في 1',desc:'عناية منزلية عملية بثلاث وظائف، لاستخدام سهل ومريح في البيت.',price:579},
+{id:11,cat:'kitchen',catName:'المطبخ',icon:'🔪',cls:'v2',name:'قطاعة سليزر محمولة',desc:'تقطيع شرائح خضار وفاكهة بسرعة وبسمك متساوي، عملية لكل مطبخ.',price:849},
+{id:12,cat:'housewives',catName:'ربات المنزل',icon:'🍎',cls:'v2',name:'غسالة فواكه وخضروات',desc:'غسيل عملي للفواكه والخضروات قبل الأكل والطبخ، بسهولة وسرعة.',price:629},
+{id:13,cat:'women',catName:'البنات',icon:'💖',cls:'v5',name:'جهاز مساج وجه إلكتروني',desc:'مساج لطيف للوجه لروتين عناية يومي مريح في البيت.',price:879},
+{id:14,cat:'women',catName:'البنات',icon:'🛏️',cls:'v5',name:'غطاء وسادة ساتان',desc:'نعومة ساتان مريحة للشعر والبشرة أثناء النوم.',price:259},
+{id:15,cat:'women',catName:'البنات',icon:'✂️',cls:'v5',name:'Flawless إزالة شعر + تحديد',desc:'جهاز عملي لإزالة الشعر وتحديد الحواجب بدقة وسهولة.',price:449},
+{id:16,cat:'kids',catName:'الأطفال',icon:'👶',cls:'v4',name:'سرير أطفال قابل للطي',desc:'سرير عملي قابل للطي لراحة طفلك في البيت أو السفر.',price:829},
+{id:17,cat:'kids',catName:'الأطفال',icon:'🧩',cls:'v4',name:'مكعبات تروس تعليمية',desc:'لعبة تعليمية ممتعة تنمي ذكاء ومهارات طفلك بالتركيب واللعب.',price:449},
+{id:18,cat:'car',catName:'العربية',icon:'🚙',cls:'v3',name:'منظم سيارة + مخدة مساج',desc:'تنظيم حاجات العربية مع مخدة مساج لراحة أكتر في السواقة.',price:829},
+{id:19,cat:'care',catName:'العناية الشخصية',icon:'🦷',cls:'v3',name:'خيط أسنان مائي',desc:'تنظيف عميق بين الأسنان بالماء، لروتين عناية يومي أسهل.',price:679},
+{id:20,cat:'women',catName:'البنات',icon:'🧣',cls:'v5',name:'بطانية قابلة للارتداء وردي',desc:'دفا وراحة في الشتا وانتِ بتتحركي في البيت، بلون وردي جميل.',price:549},
+{id:21,cat:'women',catName:'البنات',icon:'💇‍♀️',cls:'v5',name:'مكواة شعر سيراميك سريعة',desc:'فرد شعر عملي في البيت بدرجات حرارة قابلة للتعديل حسب نوع شعرك.',price:499},
+{id:22,cat:'care',catName:'العناية الشخصية',icon:'🧴',cls:'v5',name:'فرشاة تنظيف وجه سيليكون',desc:'تنظيف لطيف للوجه ضمن روتينك اليومي، سهلة الغسيل وإعادة الشحن.',price:349},
+{id:23,cat:'kids',catName:'الأطفال',icon:'🧲',cls:'v4',name:'لعبة تركيب مغناطيسية للأطفال',desc:'مكعبات تركيب مغناطيسية ممتعة تنمي خيال ومهارات طفلك.',price:399},
+{id:24,cat:'kids',catName:'الأطفال',icon:'🎒',cls:'v4',name:'شنطة حضانة أطفال عملية',desc:'شنطة خفيفة بألوان محببة للأطفال، مناسبة للحضانة والمشاوير.',price:299},
+{id:25,cat:'housewives',catName:'ربات المنزل',icon:'🧹',cls:'v2',name:'ممسحة بخار كهربائية',desc:'تنظيف أرضيات بالبخار بسرعة ومن غير مجهود كبير.',price:899},
+{id:26,cat:'housewives',catName:'ربات المنزل',icon:'🗂️',cls:'v4',name:'منظم أدراج مطبخ قابل للتعديل',desc:'رتّبي أدوات المطبخ والمعالق في الدرج بشكل عملي ومرتب.',price:249},
+{id:27,cat:'kitchen',catName:'المطبخ',icon:'🥤',cls:'v2',name:'خلاط محمول USB',desc:'عصائر وسموذي بسرعة في البيت أو الشغل، ببطارية قابلة للشحن.',price:399},
+{id:28,cat:'kitchen',catName:'المطبخ',icon:'🍱',cls:'v2',name:'طقم علب تخزين طعام 12 قطعة',desc:'حفظ وتنظيم الأكل في التلاجة بشكل مرتب ويوفر مساحة.',price:449},
+{id:29,cat:'women',catName:'البنات',icon:'🌬️',cls:'v5',name:'مجفف شعر سريع',desc:'تجفيف وتصفيف شعر أسرع في البيت قبل الخروج.',price:549},
+{id:30,cat:'care',catName:'العناية الشخصية',icon:'🦶',cls:'v3',name:'مدلك قدم كهربائي',desc:'تدليك مريح للقدم بعد يوم طويل من الوقفة والمشاوير.',price:649}
+];
+const mediaMap={"1": "https://media.taager.com/e7a2b8f9-9b8a-4a03-9a1b-0e8dba0dcdbd.png", "2": "https://media.taager.com/73d3c582-f7be-4b65-be9a-7879db7ed2ca.png", "3": "https://media.taager.com/76fb3eda-ef5f-4cb0-a53a-6ac079612961.png", "4": "https://media.taager.com/42254e08-4c75-455a-a537-46c696669eea.png", "5": "https://media.taager.com/ef56db41-e05f-484d-aac1-b19dcefcc494.jpg", "6": "https://media.taager.com/ebda6f21-63fa-4e0d-ae68-076af7342e15.png", "7": "https://media.taager.com/7e49d812-4258-45a8-afd2-19118e881b1f.jpg", "8": "https://media.taager.com/ece4f087-2397-4b10-9e66-330abac4d966.jpg", "9": "hair-brush-5in1", "10": "hair-removal-3in1", "11": "portable-slicer", "12": "fruit-washer", "13": "face-massager", "14": "satin-pillow", "15": "flawless", "16": "baby-bed", "17": "gear-toy", "18": "car-organizer", "19": "flosser", "20": "wearable-blanket", "21": "ceramic-straightener", "22": "silicone-brush", "23": "magnetic-toy", "24": "backpack", "25": "steam-mop", "26": "drawer-organizer", "27": "portable-blender", "28": "food-containers", "29": "hair-dryer", "30": "foot-massager"};function imgSrc(id){const v=mediaMap[id];return v&&v.startsWith("http")?v:"../img/"+v+".jpg"}const videoMap={"6": "eg-neck-massage-529", "7": "eg-muscle-massager-879", "8": "eg-baby-camera-679", "9": "eg-hair-brush-599", "10": "eg-hair-removal-579", "12": "eg-fruit-washer-629", "14": "eg-satin-pillow-259", "16": "eg-baby-bed-829"};
+const govs=['القاهرة','الجيزة','الإسكندرية','الدقهلية','البحر الأحمر','البحيرة','الفيوم','الغربية','الإسماعيلية','المنوفية','المنيا','القليوبية','الوادي الجديد','السويس','الشرقية','دمياط','بورسعيد','جنوب سيناء','كفر الشيخ','مطروح','الأقصر','قنا','شمال سيناء','سوهاج','بني سويف','أسوان','أسيوط'];
+document.getElementById('gov').innerHTML+=govs.map(g=>`<option>${g}</option>`).join('');
+let cart={};
+function render(filter='all'){
+ document.getElementById('grid').innerHTML=products.filter(p=>filter==='all'||p.cat===filter).map(p=>`
+ <article class="card"><div class="visual" onclick="openProduct(${p.id})"><img loading="lazy" src="${imgSrc(p.id)}" alt="${p.name}"><button class="watch ${videoMap[p.id]?'':'soon'}" onclick="event.stopPropagation();openProduct(${p.id})">${videoMap[p.id]?'▶ شاهد الفيديو':'الفيديو قريبًا'}</button></div><div class="body">
+ <div class="cat">${p.catName}</div><h3>${p.name}</h3><p class="desc">${p.desc}</p>
+ <div class="price">${p.price} <small>جنيه</small></div><div class="cod">الدفع عند الاستلام</div>
+ <div class="row"><div class="qty"><button onclick="changeQty(${p.id},-1)" aria-label="تقليل">−</button><b id="q${p.id}">1</b><button onclick="changeQty(${p.id},1)" aria-label="زيادة">+</button></div>
+ <button class="add" onclick="add(${p.id})">أضف للسلة</button></div></div></article>`).join('');
+}
+let currentProduct=null;
+function openProduct(id){const p=products.find(x=>x.id===id);currentProduct=p;document.getElementById('pmMedia').innerHTML=videoMap[id]?`<video class="media" controls playsinline poster="${imgSrc(id)}" src="../video/${videoMap[id]}.mp4"></video>`:`<img class="media" src="${imgSrc(id)}" alt="${p.name}">`;document.getElementById('pmName').textContent=p.name;document.getElementById('pmDesc').textContent=p.desc;document.getElementById('pmPrice').innerHTML=p.price.toLocaleString('en-US')+' <small>جنيه</small>';document.getElementById('pmNote').textContent=videoMap[id]?'شاهد الفيديو لتعرف المنتج وطريقة استخدامه قبل الطلب.':'صورة المنتج للتوضيح، وفيديو الشرح قريبًا. أكد التفاصيل معنا على واتساب قبل الطلب.';document.getElementById('productModal').showModal()}
+function closeProduct(){const v=document.querySelector('#pmMedia video');if(v)v.pause();document.getElementById('productModal').close()}
+document.getElementById('pmAdd').onclick=()=>{if(!currentProduct)return;cart[currentProduct.id]=(cart[currentProduct.id]||0)+1;updateCart();closeProduct();const t=document.getElementById('toast');t.style.display='block';setTimeout(()=>t.style.display='none',1600)};
+render();
+document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');render(b.dataset.f)});
+function changeQty(id,d){const el=document.getElementById('q'+id);el.textContent=Math.max(1,Math.min(10,+el.textContent+d))}
+function add(id){cart[id]=(cart[id]||0)+ +document.getElementById('q'+id).textContent;updateCart();const t=document.getElementById('toast');t.style.display='block';setTimeout(()=>t.style.display='none',1600)}
+function totals(){let n=0,s=0;for(const[id,q]of Object.entries(cart)){n+=q;s+=products.find(p=>p.id==id).price*q}return{n,s}}
+function updateCart(){const{n,s}=totals();const bar=document.getElementById('cartbar');bar.classList.toggle('show',n>0);document.getElementById('cartinfo').textContent=n?`السلة: ${n} منتج — الإجمالي ${s} جنيه + الشحن`:''}
+function openCheckout(){const{n,s}=totals();if(!n)return;
+ document.getElementById('items').innerHTML=Object.entries(cart).map(([id,q])=>{const p=products.find(x=>x.id==id);return `${p.name} × ${q} = <b>${p.price*q} جنيه</b>`}).join('<br>')+`<hr>إجمالي المنتجات: <b>${s} جنيه</b><br><span class="note">مصاريف الشحن تتأكد قبل تنفيذ الطلب.</span>`;
+ document.getElementById('checkout').showModal()}
+document.getElementById('form').onsubmit=e=>{e.preventDefault();const{n,s}=totals();if(!n)return;
+ const lines=Object.entries(cart).map(([id,q])=>{const p=products.find(x=>x.id==id);return `- ${p.name} × ${q} = ${p.price*q} جنيه`});
+ const msg=['طلب جديد من موقع بيتك أسهل','',...lines,`إجمالي المنتجات: ${s} جنيه + مصاريف الشحن (تتأكد قبل التنفيذ)`,'الدفع عند الاستلام','',
+ `الاسم: ${name.value.trim()}`,`الموبايل: ${phone.value.trim()}`,`المحافظة: ${gov.value}`,`العنوان: ${address.value.trim()}`,
+ notes.value.trim()?`ملاحظات: ${notes.value.trim()}`:''].filter(Boolean).join('\n');
+ window.open('https://wa.me/201008781263?text='+encodeURIComponent(msg),'_blank')};
+</script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+var deferredInstall=null;
+var installBtn=document.createElement('button');
+installBtn.type='button';installBtn.textContent='\u2B07 \u062B\u0628\u0651\u062A \u0627\u0644\u062A\u0637\u0628\u064A\u0642';
+installBtn.setAttribute('aria-label','Install Baytak Ashal app');
+installBtn.style.cssText='position:fixed;bottom:84px;right:16px;z-index:45;display:none;background:#0d6e5f;color:#fff;border:0;border-radius:999px;padding:13px 20px;font:inherit;font-weight:900;font-size:16px;box-shadow:0 12px 28px rgba(13,110,95,.4);cursor:pointer';
+document.body.appendChild(installBtn);
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredInstall=e;try{if(!sessionStorage.getItem('baytak-install-dismissed'))installBtn.style.display='block'}catch(err){installBtn.style.display='block'}});
+installBtn.addEventListener('click',function(){if(!deferredInstall)return;installBtn.style.display='none';deferredInstall.prompt();deferredInstall.userChoice.then(function(choice){if(choice.outcome!=='accepted'){try{sessionStorage.setItem('baytak-install-dismissed','1')}catch(err){}}deferredInstall=null})});
+window.addEventListener('appinstalled',function(){installBtn.style.display='none';deferredInstall=null});
+</script>
+</body>
+</html>
