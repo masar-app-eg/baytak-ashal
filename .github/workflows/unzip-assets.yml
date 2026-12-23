@@ -1,0 +1,28 @@
+name: unzip-assets
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract assets
+        run: |
+          set -e
+          unzip -l baytak-assets.zip | head -n 200
+          rm -rf /tmp/assets && mkdir -p /tmp/assets
+          unzip -o baytak-assets.zip -d /tmp/assets
+          find /tmp/assets -maxdepth 3 -type d | sort
+          for d in img video; do
+            src=$(find /tmp/assets -type d -name "$d" | head -n 1)
+            if [ -n "$src" ]; then rm -rf "$d"; cp -R "$src" "$d"; echo "copied $src -> $d"; else echo "MISSING $d"; exit 1; fi
+          done
+          rm -f baytak-assets.zip
+          rm -f .github/workflows/unzip-assets.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Add img and video assets"
+          git push
