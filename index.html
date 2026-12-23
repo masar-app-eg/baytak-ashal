@@ -52,6 +52,8 @@ label{display:block;font-weight:800;margin:13px 0 6px}input,select,textarea{widt
 .tg-float:hover{background:#1b8ac0}.tg-float svg{flex:none;display:block}
 @media(max-width:600px){.tg-float{bottom:152px;left:12px;padding:9px 13px 9px 10px;font-size:14px}}
 @media(max-width:600px){.hero{padding-top:36px}.visual{height:165px}.cartbar{font-size:14px}}
+.visual{padding:0;overflow:hidden;cursor:pointer;position:relative}.visual img{width:100%;height:100%;object-fit:cover;display:block}.watch{position:absolute;bottom:10px;inset-inline-start:10px;background:rgba(18,51,46,.92);color:#fff;border:0;border-radius:999px;padding:7px 13px;font:inherit;font-weight:900;cursor:pointer}.watch.soon{background:rgba(100,116,139,.9)}
+#productModal .media{width:100%;max-height:52vh;object-fit:cover;border-radius:18px;background:#000}#productModal video.media{aspect-ratio:9/12;object-fit:contain}
 </style>
 </head>
 <body>
@@ -91,6 +93,7 @@ label{display:block;font-weight:800;margin:13px 0 6px}input,select,textarea{widt
 <div class="cartbar" id="cartbar"><span id="cartinfo"></span><button onclick="openCheckout()">إتمام الطلب</button></div>
 <div class="toast" id="toast">اتضاف للسلة ✅</div>
 
+<dialog id="productModal"><div class="sheet"><button class="close" onclick="closeProduct()">×</button><div id="pmMedia"></div><h3 id="pmName"></h3><p class="desc" id="pmDesc"></p><div class="price" id="pmPrice"></div><div class="cod">الدفع عند الاستلام</div><p class="note" id="pmNote"></p><button class="submit" id="pmAdd">أضف للسلة</button></div></dialog>
 <dialog id="checkout"><div class="sheet">
 <button class="close" onclick="document.getElementById('checkout').close()">×</button>
 <h3>بيانات الطلب</h3><p class="note">راجع طلبك واكتب بياناتك، وهنكمل التأكيد على واتساب.</p>
@@ -138,17 +141,22 @@ const products=[
 {id:29,cat:'women',catName:'البنات',icon:'🌬️',cls:'v5',name:'مجفف شعر سريع',desc:'تجفيف وتصفيف شعر أسرع في البيت قبل الخروج.',price:549},
 {id:30,cat:'care',catName:'العناية الشخصية',icon:'🦶',cls:'v3',name:'مدلك قدم كهربائي',desc:'تدليك مريح للقدم بعد يوم طويل من الوقفة والمشاوير.',price:649}
 ];
+const mediaMap={"1": "https://media.taager.com/e7a2b8f9-9b8a-4a03-9a1b-0e8dba0dcdbd.png", "2": "https://media.taager.com/73d3c582-f7be-4b65-be9a-7879db7ed2ca.png", "3": "https://media.taager.com/76fb3eda-ef5f-4cb0-a53a-6ac079612961.png", "4": "https://media.taager.com/42254e08-4c75-455a-a537-46c696669eea.png", "5": "https://media.taager.com/ef56db41-e05f-484d-aac1-b19dcefcc494.jpg", "6": "https://media.taager.com/ebda6f21-63fa-4e0d-ae68-076af7342e15.png", "7": "https://media.taager.com/7e49d812-4258-45a8-afd2-19118e881b1f.jpg", "8": "https://media.taager.com/ece4f087-2397-4b10-9e66-330abac4d966.jpg", "9": "hair-brush-5in1", "10": "hair-removal-3in1", "11": "portable-slicer", "12": "fruit-washer", "13": "face-massager", "14": "satin-pillow", "15": "flawless", "16": "baby-bed", "17": "gear-toy", "18": "car-organizer", "19": "flosser", "20": "wearable-blanket", "21": "ceramic-straightener", "22": "silicone-brush", "23": "magnetic-toy", "24": "backpack", "25": "steam-mop", "26": "drawer-organizer", "27": "portable-blender", "28": "food-containers", "29": "hair-dryer", "30": "foot-massager"};function imgSrc(id){const v=mediaMap[id];return v&&v.startsWith("http")?v:"img/"+v+".jpg"}const videoMap={"6": "eg-neck-massage-529", "7": "eg-muscle-massager-879", "8": "eg-baby-camera-679", "9": "eg-hair-brush-599", "10": "eg-hair-removal-579", "12": "eg-fruit-washer-629", "14": "eg-satin-pillow-259", "16": "eg-baby-bed-829"};
 const govs=['القاهرة','الجيزة','الإسكندرية','الدقهلية','البحر الأحمر','البحيرة','الفيوم','الغربية','الإسماعيلية','المنوفية','المنيا','القليوبية','الوادي الجديد','السويس','الشرقية','دمياط','بورسعيد','جنوب سيناء','كفر الشيخ','مطروح','الأقصر','قنا','شمال سيناء','سوهاج','بني سويف','أسوان','أسيوط'];
 document.getElementById('gov').innerHTML+=govs.map(g=>`<option>${g}</option>`).join('');
 let cart={};
 function render(filter='all'){
  document.getElementById('grid').innerHTML=products.filter(p=>filter==='all'||p.cat===filter).map(p=>`
- <article class="card"><div class="visual ${p.cls}">${p.icon}</div><div class="body">
+ <article class="card"><div class="visual" onclick="openProduct(${p.id})"><img loading="lazy" src="${imgSrc(p.id)}" alt="${p.name}"><button class="watch ${videoMap[p.id]?'':'soon'}" onclick="event.stopPropagation();openProduct(${p.id})">${videoMap[p.id]?'▶ شاهد الفيديو':'الفيديو قريبًا'}</button></div><div class="body">
  <div class="cat">${p.catName}</div><h3>${p.name}</h3><p class="desc">${p.desc}</p>
  <div class="price">${p.price} <small>جنيه</small></div><div class="cod">الدفع عند الاستلام</div>
  <div class="row"><div class="qty"><button onclick="changeQty(${p.id},-1)" aria-label="تقليل">−</button><b id="q${p.id}">1</b><button onclick="changeQty(${p.id},1)" aria-label="زيادة">+</button></div>
  <button class="add" onclick="add(${p.id})">أضف للسلة</button></div></div></article>`).join('');
 }
+let currentProduct=null;
+function openProduct(id){const p=products.find(x=>x.id===id);currentProduct=p;document.getElementById('pmMedia').innerHTML=videoMap[id]?`<video class="media" controls playsinline poster="${imgSrc(id)}" src="video/${videoMap[id]}.mp4"></video>`:`<img class="media" src="${imgSrc(id)}" alt="${p.name}">`;document.getElementById('pmName').textContent=p.name;document.getElementById('pmDesc').textContent=p.desc;document.getElementById('pmPrice').innerHTML=p.price.toLocaleString('en-US')+' <small>جنيه</small>';document.getElementById('pmNote').textContent=videoMap[id]?'شاهد الفيديو لتعرف المنتج وطريقة استخدامه قبل الطلب.':'صورة المنتج للتوضيح، وفيديو الشرح قريبًا. أكد التفاصيل معنا على واتساب قبل الطلب.';document.getElementById('productModal').showModal()}
+function closeProduct(){const v=document.querySelector('#pmMedia video');if(v)v.pause();document.getElementById('productModal').close()}
+document.getElementById('pmAdd').onclick=()=>{if(!currentProduct)return;cart[currentProduct.id]=(cart[currentProduct.id]||0)+1;updateCart();closeProduct();const t=document.getElementById('toast');t.style.display='block';setTimeout(()=>t.style.display='none',1600)};
 render();
 document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');render(b.dataset.f)});
 function changeQty(id,d){const el=document.getElementById('q'+id);el.textContent=Math.max(1,Math.min(10,+el.textContent+d))}
