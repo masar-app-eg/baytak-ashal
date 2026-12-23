@@ -1,7 +1,7 @@
 // بيتك أسهل — service worker (مصر / السعودية / العراق)
 // Bump CACHE_VERSION whenever the store pages change, so installed
 // apps drop the old cache on their next visit.
-const CACHE_VERSION = 'baytak-ashal-v1-2026-12-23';
+const CACHE_VERSION = 'baytak-ashal-v2-2026-12-23';
 const CORE_ASSETS = [
   './',
   './index.html',
