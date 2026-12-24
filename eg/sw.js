@@ -1,6 +1,6 @@
 // بيتك أسهل — service worker خاص بمتجر eg فقط (scope = مجلد eg/)
 // Bump CACHE_VERSION whenever this store page changes.
-const CACHE_VERSION = 'baytak-ashal-eg-v1';
+const CACHE_VERSION = 'baytak-ashal-eg-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
