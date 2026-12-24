@@ -1,6 +1,6 @@
 // بيتك أسهل — service worker خاص بمتجر iq فقط (scope = مجلد iq/)
 // Bump CACHE_VERSION whenever this store page changes.
-const CACHE_VERSION = 'baytak-ashal-iq-v1';
+const CACHE_VERSION = 'baytak-ashal-iq-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
