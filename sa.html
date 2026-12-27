@@ -3,33 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>بيتك أسهل — السعودية</title>
-<link rel="canonical" href="https://masar-app-eg.github.io/baytak-ashal/sa/">
-<meta http-equiv="refresh" content="2;url=sa/">
-<script>
-(function () {
-  var target = 'sa/';
-  function go() { location.replace(target + location.search + location.hash); }
-  try {
-    if (!('serviceWorker' in navigator)) { go(); return; }
-    var rootScope = new URL('./', location.href).href;
-    var cleanup = navigator.serviceWorker.getRegistrations().then(function (regs) {
-      return Promise.all(regs.filter(function (r) { return r.scope === rootScope; })
-        .map(function (r) { return r.unregister(); }));
-    }).then(function () {
-      if (!window.caches) return;
-      return caches.keys().then(function (keys) {
-        return Promise.all(keys.filter(function (k) { return /^baytak-ashal-v\d/.test(k); })
-          .map(function (k) { return caches.delete(k); }));
-      });
-    });
-    Promise.race([cleanup, new Promise(function (res) { setTimeout(res, 1500); })])
-      .then(go, go);
-  } catch (e) { go(); }
-})();
-</script>
+<title>بيتك أسهل — اتنقل لعنوان جديد</title>
+<link rel="canonical" href="https://baytak-ashal.github.io/sa/">
+<meta http-equiv="refresh" content="0;url=https://baytak-ashal.github.io/sa/">
+<script>location.replace("https://baytak-ashal.github.io/sa/" + location.search + location.hash);</script>
 </head>
-<body>
-<p>جاري تحويلك لمتجر السعودية… <a href="sa/">اضغط هنا لو ما اتحولتش</a></p>
+<body style="margin:0;font-family:Cairo,system-ui,sans-serif;background:#fff8ef;color:#1d2430;text-align:center;padding:60px 20px">
+<h1 style="color:#0d6e5f">بيتك أسهل</h1>
+<p style="font-size:18px;line-height:1.9">المتجر اتنقل لعنوان جديد: <b>baytak-ashal.github.io</b></p>
+<p><a href="" style="display:inline-block;background:#f59e0b;color:#221600;padding:14px 26px;border-radius:14px;font-weight:900;text-decoration:none">افتح المتجر</a></p>
+<p style="color:#64748b">لو ما اتنقلتش تلقائيًا، اضغط الزرار.</p>
 </body>
 </html>
