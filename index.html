@@ -3,15 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>بيتك أسهل — اتنقل لعنوان جديد</title>
-<link rel="canonical" href="https://baytak-ashal.github.io/eg/">
 <meta http-equiv="refresh" content="0;url=https://baytak-ashal.github.io/eg/">
-<script>location.replace("https://baytak-ashal.github.io/eg/" + location.search + location.hash);</script>
+<link rel="canonical" href="https://baytak-ashal.github.io/eg/">
+<title>بيتك أسهل — جاري التحويل</title>
+<style>body{margin:0;font-family:system-ui,Cairo,sans-serif;background:#fff8ef;color:#1d2430;text-align:center;padding:70px 22px}h1{color:#0d6e5f;font-size:30px;margin:0 0 14px}p{font-size:17px;line-height:1.9;color:#526071}a.btn{display:inline-block;background:#f59e0b;color:#221600;padding:15px 28px;border-radius:14px;font-weight:900;text-decoration:none;margin-top:10px}</style>
+<script>
+(function(){
+  var T="https://baytak-ashal.github.io/eg/";
+  function go(){ try{ location.replace(T); }catch(e){ window.location.href=T; } }
+  try{
+    if(navigator.serviceWorker && navigator.serviceWorker.getRegistrations){
+      navigator.serviceWorker.getRegistrations().then(function(rs){
+        rs.forEach(function(r){ try{ if(r.scope.indexOf("/baytak-ashal/")>-1){ r.unregister(); } }catch(e){} });
+        try{ if(window.caches && caches.keys){ caches.keys().then(function(ks){ ks.forEach(function(k){ try{ if(k.indexOf("baytak-ashal")>-1){ caches.delete(k); } }catch(e){} }); }).catch(function(){}); } }catch(e){}
+        go();
+      }).catch(go);
+    } else { go(); }
+  }catch(e){ go(); }
+  setTimeout(go, 300);
+})();
+</script>
 </head>
-<body style="margin:0;font-family:Cairo,system-ui,sans-serif;background:#fff8ef;color:#1d2430;text-align:center;padding:60px 20px">
-<h1 style="color:#0d6e5f">بيتك أسهل</h1>
-<p style="font-size:18px;line-height:1.9">المتجر اتنقل لعنوان جديد: <b>baytak-ashal.github.io</b></p>
-<p><a href="https://baytak-ashal.github.io/eg/" style="display:inline-block;background:#f59e0b;color:#221600;padding:14px 26px;border-radius:14px;font-weight:900;text-decoration:none">افتح المتجر</a></p>
-<p style="color:#64748b">لو ما اتنقلتش تلقائيًا، اضغط الزرار.</p>
+<body>
+<h1>بيتك أسهل</h1>
+<p>جاري تحويلك للمتجر الجديد…</p>
+<p>لو ما اتحولتش تلقائيًا: <a class="btn" href="https://baytak-ashal.github.io/eg/">افتح المتجر</a></p>
 </body>
 </html>
